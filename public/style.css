@@ -1,0 +1,141 @@
+@font-face { font-family: "Anek Latin"; src: url(fonts/anek-latin.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url(fonts/eb-garamond.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Greeting"; src: url(fonts/greeting.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  --night: #1f204f;
+  --night-deep: #15163a;
+  --gold: #f2b134;
+  --card: #fffdf9;
+  --ink: #1b1c3d;
+  --soft: #555670;
+  --line: #e4e2ea;
+  --accent: #b8480a;
+}
+.xmas { --accent: #b3202c; }
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--night); }
+body { font-family: "Anek Latin", system-ui, sans-serif; color: var(--ink); line-height: 1.4; overflow-x: hidden; }
+img { display: block; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* Opening screen: the logo is the moon over the mountains */
+header {
+  position: relative; padding: 40px 20px 128px; text-align: center;
+  background: url(img/mountains.svg) center bottom / 640px 160px repeat-x, linear-gradient(var(--night-deep), var(--night));
+}
+h1, .greeting { position: relative; z-index: 1; }
+h1 img {
+  width: min(66vw, 300px); height: auto; margin: 0 auto; border-radius: 50%;
+  box-shadow: 0 0 0 10px rgb(255 255 255 / .07), 0 0 70px rgb(255 255 255 / .35);
+}
+.xmas header {
+  padding-top: 84px;
+  background: url(img/xmas-lights.svg) center -2px / 360px 64px repeat-x, url(img/xmas-pines.svg) center bottom / 640px 160px repeat-x,
+    url(img/mountains.svg) center bottom 22px / 640px 160px repeat-x, linear-gradient(var(--night-deep), var(--night));
+}
+.greeting { margin-top: 18px; font: 2.5rem/1.1 "Greeting", cursive; color: var(--gold); }
+.xmas header { padding-bottom: 150px; }
+.xmas header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -20px; height: 26px; background: url(img/xmas-snowcap.svg) center top / 120px 26px repeat-x; }
+
+/* Falling snow, behind the cards */
+.snow { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.snow i {
+  position: absolute; inset: -400px 0 0; animation: fall 22s linear infinite;
+  background: radial-gradient(circle, #fff 1.6px, transparent 2.2px) 20px 40px / 170px 200px,
+    radial-gradient(circle, #fff 2.4px, transparent 3px) 110px 150px / 230px 400px,
+    radial-gradient(circle, #fff 1.2px, transparent 1.8px) 70px 90px / 110px 133.33px;
+  opacity: .55;
+}
+.snow i + i { animation-duration: 13s; opacity: .4; background-position: 90px 10px, 30px 60px, 10px 120px; }
+@keyframes fall { to { transform: translateY(400px); } }
+
+main, footer { position: relative; }
+main { max-width: 640px; margin: 0 auto; padding: 0 14px; }
+
+/* Pick a section */
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 8px; padding: 32px 0 8px; }
+.tiles a { color: #fff; font-weight: 500; font-size: .9375rem; line-height: 1.2; text-align: center; text-decoration: none; }
+.tiles span { display: grid; place-items: center; width: 84px; height: 84px; margin: 0 auto 8px; border-radius: 50%; background: var(--card); overflow: hidden; }
+.tiles img { width: 100%; height: 100%; object-fit: contain; }
+.tiles svg { width: 50px; }
+
+/* Sections */
+section { padding-top: 48px; scroll-margin-top: -20px; }
+h2 { font-size: 1.875rem; line-height: 1.1; font-weight: 700; color: var(--gold); }
+h3 { font-size: 1.25rem; line-height: 1.2; font-weight: 700; color: var(--gold); }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.intro { padding: 0 6px; color: #fff; }
+.note { margin-top: 6px; color: #d5d8ee; }
+.group { margin-top: 28px; }
+.wide { width: min(100%, 320px); aspect-ratio: 1.8; object-fit: contain; margin: 0 auto; }
+
+.card { position: relative; margin-top: 16px; padding: 4px 16px; border-radius: 14px; background: var(--card); }
+.xmas .card { margin-top: 24px; padding-top: 16px; }
+.xmas .card::before {
+  content: ""; position: absolute; top: -8px; left: -3px; right: -3px; height: 26px; border-radius: 10px 10px 0 0;
+  background: url(img/xmas-snowcap.svg) left top / 120px 26px repeat-x;
+}
+ul { list-style: none; padding: 0; }
+li { position: relative; padding: 16px 0; border-bottom: 1px solid var(--line); }
+li:last-child { border-bottom: 0; }
+h4 { font: 600 1.1875rem/1.2 "EB Garamond", serif; }
+.keep { white-space: nowrap; }
+.text { margin-top: 4px; color: var(--soft); }
+.price { flex: none; font-size: 1.1875rem; font-weight: 700; }
+li .price { color: var(--accent); }
+.prices { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 10px; font-size: .875rem; line-height: 1.25; color: var(--soft); }
+.prices b { display: block; font-size: 1.1875rem; font-weight: 700; color: var(--accent); }
+.icon { display: inline-block; width: auto; height: 20px; margin-left: 6px; vertical-align: -4px; }
+
+/* Dishes with a photo get it full width. Plates cut off in the artwork run off the card's edge. */
+.photo { width: 100%; height: 190px; object-fit: contain; margin-bottom: 12px; }
+.bleed .photo { width: calc(100% + 16px); max-width: none; object-position: right; }
+.bleed.left .photo { margin-left: -16px; object-position: left; }
+.sit .photo { object-position: bottom; border-bottom: 1px solid var(--line); }
+.sit.bleed .photo { object-position: right bottom; }
+.sit.bleed.left .photo { object-position: left bottom; }
+
+.pieces li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; }
+.pieces h4 { font-size: 1.0625rem; }
+
+.intro .icon { border-radius: 50%; background: var(--card); }
+
+.key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 32px; padding: 14px 16px; border-radius: 14px; background: var(--card); }
+.key .icon { margin: 0 6px 0 0; }
+
+footer {
+  margin-top: 40px; padding: 24px 20px 190px; text-align: center; color: #fff;
+  background: url(img/mountains.svg) center bottom / 640px 160px repeat-x;
+}
+.xmas footer { background: url(img/xmas-pines.svg) center bottom / 640px 160px repeat-x, url(img/mountains.svg) center bottom 22px / 640px 160px repeat-x; }
+
+/* Button under the thumb: shows where you are, opens every section */
+.browse {
+  position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px); min-height: 52px; padding: 0 24px;
+  border-radius: 26px; background: var(--gold); color: var(--night-deep); font-weight: 700; font-size: 1.0625rem; white-space: nowrap;
+  box-shadow: 0 4px 18px rgb(10 10 40 / .45);
+}
+.browse::before { content: ""; width: 18px; height: 12px; border-block: 2px solid; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat; }
+
+dialog {
+  width: 100%; max-width: 640px; max-height: 82dvh; margin: auto auto 0; padding: 20px 16px calc(16px + env(safe-area-inset-bottom));
+  border: 0; border-radius: 20px 20px 0 0; background: var(--card); color: var(--ink); overflow-y: auto; overscroll-behavior: contain;
+}
+dialog::backdrop { background: rgb(10 10 40 / .65); }
+.sheet { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+.sheet a { display: flex; align-items: center; min-height: 46px; padding: 4px 8px; border-radius: 8px; color: inherit; font-weight: 500; line-height: 1.2; text-decoration: none; }
+.sheet a[aria-current] { background: var(--night); color: #fff; }
+.close { position: sticky; bottom: 0; width: 100%; min-height: 48px; margin-top: 12px; border-radius: 24px; background: var(--night); color: #fff; font-weight: 600; }
+
+@media (min-width: 720px) {
+  .tiles { grid-template-columns: repeat(5, 1fr); }
+  .photo { height: 260px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .snow i { animation: none; }
+}
