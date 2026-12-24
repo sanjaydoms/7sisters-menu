@@ -4,7 +4,7 @@ const xmas = new Date() < new Date(`${christmasUntil}T23:59:59+05:30`);
 document.documentElement.classList.toggle("xmas", xmas);
 
 // Photos whose plate is cut off in the original artwork, at the side or at the bottom.
-const CUT_SIDE = ["korean-spicy-chicken-wings", "kungpao-chicken", "malaysian-crispy-fish", "grilled-tteokbokki", "cheese-corn-dog", "laping"];
+const CUT_SIDE = ["korean-spicy-chicken-wings", "kungpao-chicken", "malaysian-crispy-fish", "grilled-tteokbokki", "cheese-corn-dog", "laping", "salmon-nigiri"];
 const CUT_BOTTOM = ["malaysian-crispy-fish", "grilled-tteokbokki", "cheese-corn-dog", "laping", "datshi-with-tingmo"];
 // Shown for sections that have no dish photo: the peaks from the logo.
 const PEAKS = `<svg viewBox="0 0 48 32" aria-hidden="true"><path d="M0 32 18 2l10 17 6-8 14 21z" fill="#1f204f"/><path d="m18 6-7 12 4-2 3 4 3-4 4 2zM34 14.500l-4 5.500 4-1 3 2z" fill="#b9c8e8"/></svg>`;

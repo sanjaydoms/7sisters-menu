@@ -194,7 +194,7 @@ export const sections = [
     note: "Delicate dumplings originating from the Himalayan regions of Sikkim, Tibet, Bhutan, and Nepal (8PCS)",
     columns: VNS,
     items: [
-      { name: "STEAMED MOMO", text: "Tibetan and Nepali dumplings filled with minced meat or vegetables, delicately steamed.", prices: [299, 329, 399], icons: ["shell", "leaf"] },
+      { name: "STEAMED MOMO", text: "Tibetan and Nepali dumplings filled with minced meat or vegetables, delicately steamed.", prices: [299, 329, 399], icons: ["shell", "leaf"], photo: "steamed-momo" },
       { name: "FRIED MOMO", text: "Crispy dumplings stuffed with mildly spiced meat or vegetables.", prices: [309, 339, 419], icons: ["shell", "leaf"] },
       { name: "SCHEZWAN FRIED MOMO", text: "Fried dumplings served on a bed of bold, spicy Schezwan sauce.", prices: [319, 329, 429], icons: ["shell", "leaf"] },
       { name: "SOUP MOMO", text: "Steamed dumplings served in a comforting, hot soup.", prices: [329, 339, 459], icons: ["shell", "leaf"] },
@@ -296,7 +296,7 @@ export const sections = [
     icons: ["shell", "wheat"],
     columns: ["Seafood"],
     items: [
-      { name: "SALMON", prices: [579] },
+      { name: "SALMON", prices: [579], photo: "salmon-nigiri" },
       { name: "TUNA", prices: [589] },
       { name: "CRAB", prices: [479] },
     ],
@@ -376,7 +376,7 @@ export const sections = [
     title: "Desserts",
     items: [
       { name: "DARSAN", text: "Dessert served with wonton wrappers coated with honey and served with vanilla ice creme", price: 319 },
-      { name: "MANGO STICKY RICE", text: "Prepared with a combination of Coconut milk, sticky rice and Mango (Seasonal Recipe)", price: 349 },
+      { name: "MANGO STICKY RICE", text: "Prepared with a combination of Coconut milk, sticky rice and Mango (Seasonal Recipe)", price: 349, photo: "mango-sticky-rice" },
     ],
   },
   {
@@ -390,6 +390,7 @@ export const sections = [
   },
   {
     title: "Mocktails",
+    photo: "mocktails",
     items: [
       { name: "FRESH LIME WATER/SODA", text: "Lemon with water / Soda", price: 199 },
       { name: "MOJITO", text: "(Choose one of) Refreshingly fruity twist with Strawberry, Cranberry, Mango, or Blueberry", price: 289 },
@@ -434,6 +435,7 @@ export const sections = [
   },
   {
     title: "Tea",
+    photo: "tea",
     items: [
       { name: "JASMINE TEA (POT)", text: "Serves 2-3", price: 389 },
       { name: "JASMINE TEA (1 CUP)", price: 189 },
