@@ -80,6 +80,20 @@ export const sections = [
     ],
   },
   {
+    title: "Sea Food",
+    items: [
+      { name: "ASIAN BUTTER GARLIC PRAWNS", text: "Seared prawns coated in rich garlic butter", price: 519, icons: ["bottle", "shell"], photo: "asian-butter-garlic-prawns" },
+      { name: "SCHEZWAN PRAWN", text: "Tossed with Schezwan sauce and served with sauce", price: 519, icons: ["shell"] },
+      { name: "CHILLI BASIL PRAWNS", text: "Batter-fried prawns stir-fried with fragrant Thai basil.", price: 539, icons: ["shell"] },
+      { name: "KING CHILLI PRAWNS", text: "Fried prawns tempered with the fiery Naga chili sauce", price: 549, icons: ["shell"] },
+      { name: "SHRIMP TEMPURA", text: "Japanese-style tempura prawns drizzled with teriyaki mayo. (Min 20 mins for preparation)", price: 659, icons: ["peanut", "shell"] },
+      { name: "THAI COCONUT SHRIMP", text: "Golden fried prawns in a creamy Thai coconut and chili sauce.", price: 589, icons: ["peanut", "shell"] },
+      { name: "CHILLI BASIL FISH", text: "Crispy fish fillet wok-tossed with aromatic holy basil.", price: 539, icons: ["shell"] },
+      { name: "MALAYSIAN SAMBAL FISH", text: "Deep-fried fish glazed with bold Malaysian sambal sauce.", price: 539, icons: ["shell"], photo: "malaysian-crispy-fish" },
+      { name: "THAI FISH FRY", text: "Fried in banana leaf with Thai mild spicy flavor", price: 639, icons: ["wheat", "shell"] },
+    ],
+  },
+  {
     title: "From Robatayaki Asian Grill",
     nav: "Asian Grill",
     note: "Choices of sauce (Spicy Honey Glazed/Teriyaki/Karai)",
