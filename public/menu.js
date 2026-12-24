@@ -380,6 +380,15 @@ export const sections = [
     ],
   },
   {
+    title: "Mochi Ice Cream",
+    photo: "mochi-ice-cream",
+    items: [
+      { name: "CHOCOLATE", price: 399 },
+      { name: "LOTUS BISCO", price: 399 },
+      { name: "MANGO", price: 399 },
+    ],
+  },
+  {
     title: "Mocktails",
     items: [
       { name: "FRESH LIME WATER/SODA", text: "Lemon with water / Soda", price: 199 },
